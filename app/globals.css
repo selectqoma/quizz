@@ -1,0 +1,116 @@
+@import "tailwindcss";
+
+:root {
+  --paper: #F4EFE3;
+  --ink: #1C1817;
+  --accent: #B04A22;
+  --muted: #6B625A;
+  --border: #D8CFBD;
+  --card-bg: #FBF8F1;
+}
+
+@theme inline {
+  --color-paper: var(--paper);
+  --color-ink: var(--ink);
+  --color-accent: var(--accent);
+  --color-muted: var(--muted);
+  --color-border: var(--border);
+  --color-card-bg: var(--card-bg);
+  --font-display: var(--font-fraunces);
+  --font-body: var(--font-geist);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--paper);
+  color: var(--ink);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Scale button styles */
+.scale-btn {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 1.5px solid var(--border);
+  background: var(--card-bg);
+  color: var(--muted);
+  cursor: pointer;
+  transition: all 0.15s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.8rem;
+  font-weight: 500;
+}
+
+.scale-btn:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.scale-btn.selected {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+}
+
+/* Score bar animation */
+@keyframes barGrow {
+  from { width: 0; }
+}
+
+.bar-fill {
+  animation: barGrow 0.8s ease-out forwards;
+}
+
+/* Compass dot animation */
+@keyframes dotFade {
+  from { opacity: 0; transform: translate(-50%, -50%) scale(0.5); }
+  to { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+}
+
+.compass-dot {
+  animation: dotFade 0.6s ease-out forwards;
+}
+
+/* Locked overlay */
+.locked-content {
+  filter: blur(5px);
+  user-select: none;
+  pointer-events: none;
+}
+
+/* Print styles */
+@media print {
+  body {
+    background: white !important;
+    color: black !important;
+    font-size: 11pt;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+
+  .print-break {
+    page-break-before: always;
+  }
+
+  .print-avoid-break {
+    page-break-inside: avoid;
+  }
+
+  a {
+    color: black;
+    text-decoration: none;
+  }
+}

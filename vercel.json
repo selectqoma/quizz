@@ -1,0 +1,7 @@
+{
+  "functions": {
+    "app/api/synthesize/[id]/route.ts": {
+      "maxDuration": 60
+    }
+  }
+}
